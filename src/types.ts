@@ -26,8 +26,9 @@ export interface SetEntry {
   weight: number;
 }
 
-/** A point on the progress chart: a day and that day's heaviest set. */
+/** A day’s heaviest set and total weight lifted for one exercise. */
 export interface DayPoint {
   date: string;
   weight: number;
+  volume: number;
 }

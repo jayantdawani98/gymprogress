@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { DayPoint, Exercise, MuscleId, SetEntry } from "./types";
 import { DEFAULT_EXERCISES } from "./catalog";
+import { dailyProgress } from "./progress";
 
 const EXERCISES_KEY = "gym.exercises";
 const ENTRIES_KEY = "gym.entries";
@@ -59,7 +60,7 @@ interface StoreValue {
   deleteDay: (exerciseId: string, date: string) => void;
 
   loggedDays: (exerciseId: string) => string[];
-  dailyMax: (exerciseId: string) => DayPoint[];
+  dailyProgress: (exerciseId: string) => DayPoint[];
   maxWeight: (exerciseId: string) => number;
   latestEntry: (exerciseId: string) => SetEntry | undefined;
 
@@ -162,16 +163,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return [...days].sort((a, b) => (a < b ? 1 : -1));
       },
 
-      dailyMax: (exerciseId) => {
-        const byDay = new Map<string, number>();
-        for (const e of entries) {
-          if (e.exerciseId !== exerciseId) continue;
-          byDay.set(e.date, Math.max(byDay.get(e.date) ?? 0, e.weight));
-        }
-        return [...byDay.entries()]
-          .map(([date, weight]) => ({ date, weight }))
-          .sort((a, b) => (a.date < b.date ? -1 : 1));
-      },
+      dailyProgress: (exerciseId) => dailyProgress(entries, exerciseId),
 
       maxWeight: (exerciseId) => {
         let max = 0;

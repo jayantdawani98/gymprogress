@@ -18,7 +18,7 @@ sync + the buddies/scoreboard feature.
 - Vertical **scroll pickers** for reps (step 1) and weight (**0.5 kg** steps)
 - After logging an exercise, **Back** reopens that muscle and scrolls to it
 - Pick any date; **Save** records that day's sets
-- **Progress graph** of each day's heaviest set over time
+- **Progress graph** with each day's heaviest set and total volume (reps × weight summed across sets)
 - **History by day** — tap to edit a day, delete a day
 - Light/dark mode, installable to the home screen
 

@@ -65,7 +65,7 @@ export function ExerciseScreen() {
   }
 
   const color = meta.color;
-  const chartData = store.dailyMax(exercise.id);
+  const chartData = store.dailyProgress(exercise.id);
   const days = store.loggedDays(exercise.id);
 
   function update(index: number, field: keyof Row, value: number) {
@@ -94,8 +94,8 @@ export function ExerciseScreen() {
       </header>
 
       <div className="card">
-        <h3 className="card-title">Top Set Progress</h3>
-        <p className="card-sub">Heaviest set logged each day</p>
+        <h3 className="card-title">Top Set &amp; Volume</h3>
+        <p className="card-sub">Daily heaviest set and total volume (reps × weight across all sets)</p>
         <ProgressChart data={chartData} color={color} />
       </div>
 
