@@ -1,10 +1,9 @@
-import { useId } from "react";
 import {
-  Area,
   Bar,
   CartesianGrid,
   ComposedChart,
   Legend,
+  Line,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -22,7 +21,6 @@ function formatDay(iso: string): string {
 }
 
 export function ProgressChart({ data, color }: { data: DayPoint[]; color: string }) {
-  const fillId = useId();
   if (data.length === 0) {
     return (
       <div className="chart-empty">
@@ -35,12 +33,6 @@ export function ProgressChart({ data, color }: { data: DayPoint[]; color: string
     <div className="chart-wrap">
       <ResponsiveContainer width="100%" height={220}>
         <ComposedChart data={data} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
-          <defs>
-            <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={color} stopOpacity={0.35} />
-              <stop offset="100%" stopColor={color} stopOpacity={0} />
-            </linearGradient>
-          </defs>
           <CartesianGrid yAxisId="weight" strokeDasharray="3 3" stroke="var(--border)" />
           <XAxis
             dataKey="date"
@@ -87,17 +79,16 @@ export function ProgressChart({ data, color }: { data: DayPoint[]; color: string
             maxBarSize={24}
             radius={[4, 4, 0, 0]}
           />
-          <Area
+          <Line
             yAxisId="weight"
             type="monotone"
             dataKey="weight"
             name="Top set (left)"
-            legendType="line"
             stroke={color}
             strokeWidth={3}
-            fill={`url(#${fillId})`}
             dot={{ r: 3, fill: color }}
             activeDot={{ r: 5 }}
+            zIndex={400}
           />
         </ComposedChart>
       </ResponsiveContainer>
